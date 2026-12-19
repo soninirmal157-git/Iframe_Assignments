@@ -3,77 +3,307 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Assignments | Nirmal Soni</title>
+    <link rel="stylesheet" href="https://cloudflare.com">
     <style>
-        body{
-            margin-top: 1%;
+        :root {
+            --cobalt: #1d4ed8;
+            --turquoise: #0d9488;
+            --marigold: #f59e0b;
+            --ink: #0b193d;
         }
-        .box{
-            height: 650px;
-            border: 1px solid rgb(0, 0, 0);
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6fb;
+            background-image: radial-gradient(#cbd5e1 1.5px, transparent 1.5px);
+            background-size: 20px 20px;
+            color: var(--ink);
+            padding-bottom: 60px;
+        }
+
+        /* Top Blue Banner */
+        .top-banner {
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            color: #ffffff;
+            text-align: center;
+            padding: 35px 20px 65px;
+            position: relative;
+            border-bottom-left-radius: 28px;
+            border-bottom-right-radius: 28px;
+            box-shadow: 0 8px 20px rgba(29, 78, 216, 0.2);
+        }
+
+        /* Back Button (आपके मुख्य पोर्टफोलियो पर वापस जाने के लिए) */
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: #ffffff;
+            color: var(--ink);
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .top-banner h1 {
+            font-size: 2rem;
+            margin-bottom: 6px;
+        }
+
+        .top-banner p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            margin-bottom: 14px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 6px 18px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Circular Profile Icon/Image */
+        .profile-circle {
+            width: 86px;
+            height: 86px;
+            border-radius: 50%;
+            border: 4px solid #ffffff;
+            overflow: hidden;
+            margin: -43px auto 35px;
+            position: relative;
+            z-index: 2;
+            background: #1e40af;
+            color: #ffffff;
             display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
         }
-        
-        .left{
-            height: 100%;
-            width: 34.2%;
+
+        /* 2-Column Cards Grid (3 Rows for 6, 6 Rows for 12) */
+        .as-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .as-card {
+            background: #ffffff;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 22px rgba(11, 25, 61, 0.08);
             display: flex;
             flex-direction: column;
-            justify-content: space-evenly;
-            border: 1px solid black;
-            border-top-left-radius: 20px;
-            border-bottom-left-radius: 20px;
+        }
 
-        }.right{
-            height: 100%;
-            width: 70%;
-            border: 1px solid black;
+        .as-top {
+            height: 100px;
+            background-color: var(--cobalt);
+            background-image: radial-gradient(rgba(255, 255, 255, 0.22) 2.5px, transparent 2.5px);
+            background-size: 16px 16px;
+            position: relative;
         }
-        button{
-            margin-left: 10%;
-            height: 100%;
-            width: 80%;
-            background-color: rgb(14, 78, 215);
-            border: 1px solid white;
-            border-radius: 30px;
+
+        .as-mirrr {
+            width: 48px;
+            height: 48px;
+            background: #ffffff;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            bottom: -18px;
+            left: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+        }
+
+        .as-mirrr i {
+            font-size: 1.35rem;
+        }
+
+        .as-bottom {
+            padding: 28px 20px 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .as-num {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #3b82f6;
+            margin-bottom: 4px;
+        }
+
+        .as-bottom h2 {
+            font-size: 1.2rem;
+            color: var(--ink);
+            margin-bottom: 4px;
+        }
+
+        .as-subject {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-bottom: 10px;
+        }
+
+        .as-bottom p {
+            font-size: 0.85rem;
+            color: #475569;
+            line-height: 1.45;
+            margin-bottom: 16px;
+            flex-grow: 1;
+        }
+
+        .as-tags {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .as-tags span {
+            background: #eff6ff;
+            color: #3b82f6;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 5px;
+        }
+
+        .as-btn {
+            display: block;
+            width: 100%;
             text-align: center;
-            line-height: 50px;
-            color: white;
-            font-size: 20px;
-            font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-        }   
-        button:hover{
-            cursor: pointer;
-        }
-        a{
-            color: white;
-            font-size: 30px;
             text-decoration: none;
+            background: #4338ca;
+            color: #ffffff;
+            padding: 10px 0;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            .as-cards {
+                gap: 14px;
+                padding: 0 12px;
+            }
+            .as-bottom {
+                padding: 24px 14px 14px;
+            }
+            .as-bottom h2 {
+                font-size: 1.05rem;
+            }
         }
     </style>
- 
 </head>
 <body>
-    <h1 align="center">Iframe Assignment</h1>
-    <div class="box">
 
-        <div class="left">
-            <a href="assets/Assignment 1/nirmal assignment1/index.html.html" target="contentframe"><button>Assignment-1</button></a>
-            <a href="assets/Assignment 2/nirmal assignment 2/index.html.html" target="contentframe"><button>Assignment-2</button></a>
-            <a href="assets/Assignment 3/Nirmal soni assignment 3/index.html.html" target="contentframe"><button>Assignment-3</button></a>
-            <a href="assets/Assignment 4/Dynamic Gallery/index.html.html" target="contentframe"><button>Assignment-4</button></a>
-            <a href="assets/Assignment 5/Nirmal Soni assignment 5/index.html.HTML" target="contentframe"><button>Assignment-5</button></a>
-            <a href="assets/Assignment 6/index.html/home.html" target="contentframe"><button>Assignment-6</button></a>
-            <a href="index.html" target="contentframe"><button>Assignment-7</button></a>
-            <a href="assets/Assignment 8/index.html.html" target="contentframe"><button>Assignment-8</button></a>
-            <a href="assets/Assignment 9/index.html.html" target="contentframe"><button>Assignment-9</button></a>
-            <a href="assets/Assignment 10/index.html.html" target="contentframe"><button>Assignment-10</button></a>
-            <a href="assets/Assignment 11/index.html.html" target="contentframe"><button>Assignment-11</button></a>
-        </div>
-        <div class="right">
-            <iframe src="assets/Assignment 1/nirmal assignment1/index.html.html" frameborder="0" height="100%" width="100%" name="contentframe">Nirmal</iframe>
-        </div>      
+    <header class="top-banner">
+        <!-- अपने मुख्य पोर्टफोलियो का लिंक यहाँ डालें -->
+        <a href="javascript:history.back()" class="back-btn">&larr; Back</a>
+        <h1>Nirmal Soni</h1>
+        <p>BCA 1<sup>st</sup> Year &bull; HTML/CSS</p>
+        <span class="badge">All Assignments</span>
+    </header>
+
+    <div class="profile-circle">
+        <i class="fas fa-user-graduate"></i>
     </div>
-    </body>
-    </html>
->
+
+    <section class="as-cards">
+        <!-- 01 -->
+        <div class="as-card">
+            <div class="as-top">
+                <div class="as-mirrr"><i class="fas fa-image" style="color: var(--cobalt);"></i></div>
+            </div>
+            <div class="as-bottom">
+                <div class="as-num">01</div>
+                <h2>Background Image</h2>
+                <div class="as-subject">Web Programming</div>
+                <p>Set a full-page background image using CSS, with proper size, position and repeat settings.</p>
+                <div class="as-tags"><span>HTML</span><span>CSS</span></div>
+                <a class="as-btn" href="assets/Assignment 1/nirmal assignment1/index.html.html">View</a>
+            </div>
+        </div>
+
+        <!-- 02 -->
+        <div class="as-card">
+            <div class="as-top" style="background-color: var(--turquoise);">
+                <div class="as-mirrr"><i class="fas fa-newspaper" style="color: var(--turquoise);"></i></div>
+            </div>
+            <div class="as-bottom">
+                <div class="as-num">02</div>
+                <h2>News Page</h2>
+                <div class="as-subject">Web Programming</div>
+                <p>A news-style web page with headlines, images and articles arranged in a clean, structured layout.</p>
+                <div class="as-tags"><span>HTML</span><span>CSS</span></div>
+                <a class="as-btn" href="assets/Assignment 2/nirmal assignment 2/index.html.html">View</a>
+            </div>
+        </div>
+
+        <!-- 03 -->
+        <div class="as-card">
+            <div class="as-top" style="background-color: var(--marigold);">
+                <div class="as-mirrr"><i class="fas fa-table-columns" style="color: var(--ink);"></i></div>
+            </div>
+            <div class="as-bottom">
+                <div class="as-num">03</div>
+                <h2>Flex Box</h2>
+                <div class="as-subject">Web Programming</div>
+                <p>Demonstrates CSS Flexbox to align and distribute items in rows and columns.</p>
+                <div class="as-tags"><span>HTML</span><span>CSS</span></div>
+                <a class="as-btn" href="assets/Assignment 3/Nirmal soni assignment 3/index.html.html">View</a>
+            </div>
+        </div>
+
+        <!-- 04 -->
+        <div class="as-card">
+            <div class="as-top" style="background-color: var(--ink);">
+                <div class="as-mirrr"><i class="fas fa-images" style="color: var(--ink);"></i></div>
+            </div>
+            <div class="as-bottom">
+                <div class="as-num">04</div>
+                <h2>Dynamic Gallery</h2>
+                <div class="as-subject">Web Programming</div>
+                <p>A responsive image gallery that adjusts its layout automatically to different screen sizes.</p>
+                <div class="as-tags"><span>HTML</span><span>CSS</span></div>
+                <a class="as-btn" href="assets/Assignment 4/Dynamic Gallery/index.html.html">View</a>
+            </div>
+        </div>
+
+        <!-- 05 -->
+        <div class="as-card">
+            <div class="as-top">
+                <div class="as-mirrr"><i class="fas fa-user" style="color: var(--cobalt);"></i></div>
+            </div>
+            <div class="as-bottom">
+                <div class="as-num">05</div>
+                <h2>Profile UI/UX</h2>
+                <div class="as-subject">Web Programming</div>
+                <p>A profile card page designed with a clean look, focusing on layout, spacing and user experience.</p>
+                <div class="as-tags"><span>HTML</span><span>CSS</span></div>
+                <a class="as-btn" href="assets/Assignment 5/Nirmal Soni assignment 5/index.html.HTML">View</a>
+            </div>
+        </div>
+
+        <!-- 06 -->
+
